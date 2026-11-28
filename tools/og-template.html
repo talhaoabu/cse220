@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>OG image template</title>
+<!-- Link preview card (1200x630). Rendered by tools/build_og.py -> assets/og-image.jpg -->
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Hind+Siliguri:wght@500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;padding:0}
+  body{width:1200px;height:630px;overflow:hidden;background:#F7F6F2;color:#121418;font-family:'Hind Siliguri',sans-serif;display:flex}
+  .photo{width:500px;height:630px;flex:none;background:url(../assets/talha.jpg) center top/cover no-repeat}
+  .text{flex:1;padding:60px 60px 60px 64px;display:flex;flex-direction:column;justify-content:center}
+  .kick{font-family:'JetBrains Mono',monospace;font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:#1638D6;margin:0 0 14px;display:flex;align-items:center;gap:12px}
+  .kick::before{content:"";width:28px;height:2px;background:currentColor;opacity:.6}
+  h1{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:136px;line-height:.95;letter-spacing:-.045em;margin:0;color:#1F4BFF}
+  h2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:46px;line-height:1.1;letter-spacing:-.025em;margin:18px 0 0}
+  .topics{font-size:24px;font-weight:500;color:#5A606B;margin:18px 0 0;line-height:1.4}
+  .by{margin-top:auto;padding-top:28px;border-top:2px solid #E6E3DA;font-size:26px;font-weight:600}
+  .by span{color:#5A606B;font-weight:500}
+  .url{font-family:'JetBrains Mono',monospace;font-size:20px;color:#8A909B;margin-top:8px}
+</style>
+</head>
+<body>
+  <div class="photo" role="img" aria-label="Abu Talha"></div>
+  <div class="text">
+    <p class="kick">BRACU · Data Structures</p>
+    <h1>CSE220</h1>
+    <h2>Mid + Final — All Resources</h2>
+    <p class="topics">Class · Note · Practice · Lab Solution · Visualizer</p>
+    <div class="by">by Abu Talha <span>· BRAC University</span><div class="url">cse220.vercel.app</div></div>
+  </div>
+</body>
+</html>
