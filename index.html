@@ -171,7 +171,7 @@ header.open .mnav{display:block}
 .tab{flex:0 0 auto;font-size:14.5px;font-weight:500;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px}
 .tab:hover{color:var(--ink);border-color:var(--line2)}
 .tab .dot{width:8px;height:8px;border-radius:50%}
-.tab[data-t="mid"] .dot{background:var(--accent)}.tab[data-t="final"] .dot{background:#D9822B}.tab[data-t="lab"] .dot{background:#1E9E57}
+.tab[data-t="all"] .dot{background:var(--ink)}.tab[aria-selected="true"][data-t="all"] .dot{background:var(--bg)}.tab[data-t="mid"] .dot{background:var(--accent)}.tab[data-t="final"] .dot{background:#D9822B}.tab[data-t="lab"] .dot{background:#1E9E57}
 .tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .tab .n{font-family:'JetBrains Mono',monospace;font-size:12px;opacity:.65}
 
@@ -534,6 +534,7 @@ footer .legal{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
           <kbd>/</kbd>
         </label>
         <div class="tabs" role="tablist">
+          <button class="tab" role="tab" data-t="all" aria-selected="false"><span class="dot"></span>All <span class="n" id="n-all"></span></button>
           <button class="tab" role="tab" data-t="mid" aria-selected="true"><span class="dot"></span>Mid <span class="n" id="n-mid"></span></button>
           <button class="tab" role="tab" data-t="final" aria-selected="false"><span class="dot"></span>Final <span class="n" id="n-final"></span></button>
           <button class="tab" role="tab" data-t="lab" aria-selected="false"><span class="dot"></span>Assignment + Solution + Visualization <span class="n" id="n-lab"></span></button>
@@ -770,6 +771,7 @@ function panel(el,data,cls,title,examTitle,exam){
 }
 panel(document.getElementById("p-mid"),MID,"mid","Mid Term Resources","Mid Exam এর Question Bank",MID_EXAM);
 panel(document.getElementById("p-final"),FINAL,"final","Final Exam Resources","Final Exam এর Question Bank",FINAL_EXAM);
+document.getElementById("n-all").textContent = MID.length + FINAL.length;
 document.getElementById("n-mid").textContent = MID.length;
 document.getElementById("n-final").textContent = FINAL.length;
 document.getElementById("n-lab").textContent = LABS.length;
@@ -813,7 +815,7 @@ const tabs=[...document.querySelectorAll(".tab")];
 const q=document.getElementById("q");
 function showTab(t,push=true){
   tabs.forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));
-  ["mid","final","lab"].forEach(k=>document.getElementById("p-"+k).hidden = k!==t);
+  ["mid","final","lab"].forEach(k=>document.getElementById("p-"+k).hidden = t==="all" ? k==="lab" : k!==t);
   if(push) history.replaceState(null,"","#tab-"+t);
 }
 function goTab(t){ if(q.value){q.value="";runSearch();} showTab(t); document.querySelector("#resources .sticky-tools").scrollIntoView({behavior:"smooth"}); }
@@ -823,7 +825,7 @@ document.addEventListener("click",e=>{
   const c=e.target.closest("[data-open]"); if(!c) return;
   const d=document.getElementById(c.dataset.open); if(d) d.open=true;
 });
-const h=location.hash.replace("#tab-",""); if(["mid","final","lab"].includes(h)) showTab(h,false);
+const h=location.hash.replace("#tab-",""); if(["all","mid","final","lab"].includes(h)) showTab(h,false);
 
 /* ================== SEARCH ================== */
 function runSearch(){
